@@ -6,7 +6,7 @@ const {
   DeleteObjectCommand
 } = require('@aws-sdk/client-s3')
 
-const pReflect = require('p-reflect')
+const pReflect = require('p-reflect').default
 
 class KeyvS3 {
   constructor ({ namespace, hostname, ttl, gotOpts, s3client, got, ...opts }) {
