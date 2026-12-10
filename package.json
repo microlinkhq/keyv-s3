@@ -37,7 +37,7 @@
   ],
   "dependencies": {
     "@kikobeats/got": "~11.8.8",
-    "p-reflect": "~2.1.0"
+    "p-reflect": "~3.1.0"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "3.726.1",
@@ -57,7 +57,7 @@
     "typescript": "latest"
   },
   "engines": {
-    "node": ">= 18"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "files": [
     "index.d.ts",
