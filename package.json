@@ -75,7 +75,7 @@
     "release:github": "github-generate-release",
     "release:tags": "git push --follow-tags origin HEAD:master",
     "test": "npm run test:types && c8 ava",
-    "test:types": "tsc --noEmit --strict --module nodenext --moduleResolution nodenext --target es2022 --types node test/types.mts"
+    "test:types": "tsc --noEmit --strict --module nodenext --moduleResolution nodenext --target es2022 --types node test/types.mts && tsc --noEmit --strict --module node16 --moduleResolution node16 --target es2022 --types node test/types.mts"
   },
   "license": "MIT",
   "ava": {

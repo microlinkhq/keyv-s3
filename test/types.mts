@@ -8,6 +8,8 @@ const options: KeyvS3Options = {
   ttl: 60_000,
   s3client: new S3Client({ region: 'us-east-1' })
 }
+const numericGotOptions: KeyvS3Options = { namespace: 'bucket', gotOpts: { retry: 1, timeout: 1000 } }
+const objectGotOptions: KeyvS3Options = { namespace: 'bucket', gotOpts: { retry: { limit: 1 }, timeout: { request: 1000 }, followRedirect: false } }
 const putOptions: PutObjectOptions = { ACL: 'private' }
 const deleteOptions: DeleteObjectOptions = { Bucket: 'c.microlink.io' }
 
@@ -18,4 +20,4 @@ const removed: Promise<boolean> = store.delete('key', deleteOptions)
 const value: Promise<unknown> = store.get('key')
 
 // @ts-expect-error module.exports is the class itself, it has no `default` property
-console.log(KeyvS3.default, stored, removed, value)
+console.log(KeyvS3.default, stored, removed, value, numericGotOptions, objectGotOptions)

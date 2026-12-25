@@ -1,12 +1,15 @@
 import type { S3Client } from '@aws-sdk/client-s3'
-import type { ExtendOptions, Got } from 'got'
+import type { ExtendOptions, Got } from 'got' with { 'resolution-mode': 'import' }
 
 declare namespace KeyvS3 {
   interface KeyvS3Options {
     namespace: string
     hostname?: string
     ttl?: number
-    gotOpts?: ExtendOptions
+    gotOpts?: Omit<ExtendOptions, 'retry' | 'timeout'> & {
+      retry?: number | ExtendOptions['retry']
+      timeout?: number | ExtendOptions['timeout']
+    }
     s3client?: S3Client
     got?: Got
     maxAttempts?: number

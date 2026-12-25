@@ -39,3 +39,18 @@ test('accept numbers in `gotOpts`', t => {
   t.is(keyvS3.got.defaults.options.retry.limit, 1)
   t.is(keyvS3.got.defaults.options.timeout.request, 1000)
 })
+
+test('accept objects in `gotOpts`', t => {
+  const keyvS3 = new KeyvS3({ gotOpts: { retry: { limit: 5 } } })
+  t.is(keyvS3.got.defaults.options.retry.limit, 5)
+})
+
+test('`s3client` options take precedence over `gotOpts`', t => {
+  const keyvS3 = new KeyvS3({
+    gotOpts: { retry: 1, timeout: 2000 },
+    maxAttempts: 3,
+    requestHandler: { socketTimeout: 1000 }
+  })
+  t.is(keyvS3.got.defaults.options.retry.limit, 3)
+  t.is(keyvS3.got.defaults.options.timeout.request, 1000)
+})
