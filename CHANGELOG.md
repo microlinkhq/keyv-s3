@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.0.0 (2026-12-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* needs Node.js 22.12 or later, and `got` and `gotOpts` follow got 16.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+* fix(types): accept numeric gotOpts and resolve got types under node16
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+* test: lock got defaults when no option is given
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+* fix(types): keep declarations parsing on TypeScript 5.2
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+### Features
+
+* move to got 16 ([#60](https://github.com/microlinkhq/keyv-s3/issues/60)) ([ca8b7b3](https://github.com/microlinkhq/keyv-s3/commit/ca8b7b3209ea797c7d2abae28303a13fe3bc709e))
+
 ### 2.0.10 (2026-12-10)
 
 ### 2.0.9 (2026-10-29)
