@@ -8,6 +8,11 @@ const {
 
 const pReflect = require('p-reflect').default
 
+const toRetry = retry => (typeof retry === 'number' ? { limit: retry } : retry)
+
+const toTimeout = timeout =>
+  typeof timeout === 'number' ? { request: timeout } : timeout
+
 class KeyvS3 {
   constructor ({ namespace, hostname, ttl, gotOpts, s3client, got, ...opts }) {
     this.Bucket = namespace
@@ -16,10 +21,12 @@ class KeyvS3 {
     this.s3client = s3client ?? new S3Client(opts)
     this.got =
       got ??
-      require('@kikobeats/got').extend({
+      require('got').default.extend({
         ...gotOpts,
-        retry: opts.maxAttempts ?? gotOpts?.retry,
-        timeout: opts.requestHandler?.socketTimeout ?? gotOpts?.timeout
+        retry: toRetry(opts.maxAttempts ?? gotOpts?.retry),
+        timeout: toTimeout(
+          opts.requestHandler?.socketTimeout ?? gotOpts?.timeout
+        )
       })
   }
 

@@ -1,12 +1,12 @@
 import type { S3Client } from '@aws-sdk/client-s3'
-import type { Got, Options as GotOptions } from '@kikobeats/got'
+import type { ExtendOptions, Got } from 'got'
 
 declare namespace KeyvS3 {
   interface KeyvS3Options {
     namespace: string
     hostname?: string
     ttl?: number
-    gotOpts?: GotOptions
+    gotOpts?: ExtendOptions
     s3client?: S3Client
     got?: Got
     maxAttempts?: number
