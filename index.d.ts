@@ -1,12 +1,16 @@
 import type { S3Client } from '@aws-sdk/client-s3'
-import type { Got, Options as GotOptions } from '@kikobeats/got'
+// @ts-ignore: got is ESM-only, and a resolution-mode attribute does not parse before TypeScript 5.3
+import type { ExtendOptions, Got } from 'got'
 
 declare namespace KeyvS3 {
   interface KeyvS3Options {
     namespace: string
     hostname?: string
     ttl?: number
-    gotOpts?: GotOptions
+    gotOpts?: Omit<ExtendOptions, 'retry' | 'timeout'> & {
+      retry?: number | ExtendOptions['retry']
+      timeout?: number | ExtendOptions['timeout']
+    }
     s3client?: S3Client
     got?: Got
     maxAttempts?: number
