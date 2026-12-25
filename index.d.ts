@@ -1,5 +1,6 @@
 import type { S3Client } from '@aws-sdk/client-s3'
-import type { ExtendOptions, Got } from 'got' with { 'resolution-mode': 'import' }
+// @ts-ignore: got is ESM-only, and a resolution-mode attribute does not parse before TypeScript 5.3
+import type { ExtendOptions, Got } from 'got'
 
 declare namespace KeyvS3 {
   interface KeyvS3Options {

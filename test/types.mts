@@ -10,6 +10,8 @@ const options: KeyvS3Options = {
 }
 const numericGotOptions: KeyvS3Options = { namespace: 'bucket', gotOpts: { retry: 1, timeout: 1000 } }
 const objectGotOptions: KeyvS3Options = { namespace: 'bucket', gotOpts: { retry: { limit: 1 }, timeout: { request: 1000 }, followRedirect: false } }
+// @ts-expect-error got types resolve to real types rather than any
+const invalidGotOptions: KeyvS3Options = { namespace: 'bucket', gotOpts: { retry: 'twice' } }
 const putOptions: PutObjectOptions = { ACL: 'private' }
 const deleteOptions: DeleteObjectOptions = { Bucket: 'c.microlink.io' }
 
@@ -20,4 +22,4 @@ const removed: Promise<boolean> = store.delete('key', deleteOptions)
 const value: Promise<unknown> = store.get('key')
 
 // @ts-expect-error module.exports is the class itself, it has no `default` property
-console.log(KeyvS3.default, stored, removed, value, numericGotOptions, objectGotOptions)
+console.log(KeyvS3.default, stored, removed, value, numericGotOptions, objectGotOptions, invalidGotOptions)
