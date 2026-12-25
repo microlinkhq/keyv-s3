@@ -54,3 +54,9 @@ test('`s3client` options take precedence over `gotOpts`', t => {
   t.is(keyvS3.got.defaults.options.retry.limit, 3)
   t.is(keyvS3.got.defaults.options.timeout.request, 1000)
 })
+
+test('keep the `got` defaults when nothing is given', t => {
+  const { retry, timeout } = new KeyvS3({}).got.defaults.options
+  t.is(retry.limit, 2)
+  t.is(timeout.request, undefined)
+})
